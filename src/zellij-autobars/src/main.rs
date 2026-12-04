@@ -2,6 +2,7 @@
 //   locked でタブ 1 つ      → バーを全部隠す
 //   locked でタブ 2 つ以上  → ステータスバー（ショートカット一覧）だけ隠す
 //   locked 以外（Ctrl g 後） → 全部出す
+// ホイールでスクロールすると zellij が Scroll モードに入るが、これは locked と同じに扱う
 use std::collections::BTreeMap;
 use zellij_tile::prelude::*;
 
@@ -52,7 +53,7 @@ impl ZellijPlugin for State {
                 self.apply();
             }
             Event::ModeUpdate(mode_info) => {
-                self.locked = mode_info.mode == InputMode::Locked;
+                self.locked = matches!(mode_info.mode, InputMode::Locked | InputMode::Scroll);
                 self.apply();
             }
             _ => {}
